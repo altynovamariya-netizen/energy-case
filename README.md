@@ -32,7 +32,7 @@
 * `REVIEW.md` — замечания преподавателя после промежуточной защиты и результаты работы над ними.
 * `TEAM.md` — вклад участников.
 
-‼️ Ноутбуки `01_EDA.ipynb`, `02_Temporal_features.ipynb`, `03_Aggregate_features.ipynb` оставлены для истории и наработок команды, а актуальный пайплайн — ноутбуки, перечисленные выше (`01_EDA_final` → `02_Preprocessing_final` → `02_FE` → `03_Modeling_final` → `04_Feature_Importance_and_Error_Analysis`).
+Пайплайн — ноутбуки, перечисленные выше (`01_EDA_final` → `02_Preprocessing_final` → `02_FE` → `03_Modeling_final` → `04_Feature_Importance_and_Error_Analysis`). Ранние версии ноутбуков (`01_EDA`, `02_Temporal_features`, `03_Aggregate_features`) удалены из рабочего набора: их содержимое вошло в итоговые ноутбуки, а сами файлы доступны в истории git.
 
 ## 🗺️ План пайплайна (Pipeline)
 

@@ -57,7 +57,7 @@
 | 15 | Проверены DecisionTree, RandomForest, HistGradientBoosting, ExtraTrees и стекинг. ExtraTrees выбран по MAE и устойчивости к сбоям лагов. |
 | 16 | Отдельный сценарий без всех лагов, включая освещение: Ridge — MAE 44,98 Вт·ч, нелинейные модели — около 45–46 Вт·ч на CV. |
 | 17 | Исходный CSV загружается по URL UCI (`data_loading.py`), при недоступности — локальная копия `data/energydata_complete.csv`; зависимости — `requirements.txt`, порядок запуска — в README. |
-| 18 | Рабочий пайплайн: `01_EDA_final`, `02_Preprocessing_final`, `02_FE` (эксперименты), `03_Modeling_final` и `04_Feature_Importance_and_Error_Analysis`. Ранние `01_EDA`, `02_Temporal_features`, `03_Aggregate_features` сохранены как материалы разработки. Дублирующий ноутбук моделирования удалён в PR № 8. |
+| 18 | Рабочий пайплайн: `01_EDA_final`, `02_Preprocessing_final`, `02_FE` (эксперименты), `03_Modeling_final` и `04_Feature_Importance_and_Error_Analysis`. Ранние `01_EDA`, `02_Temporal_features`, `03_Aggregate_features` удалены из рабочего набора (доступны в истории git). Дублирующий ноутбук моделирования удалён в PR № 8. |
 | 19 | Неиспользуемый код удалён; все итоговые ноутбуки перезапущены с первой ячейки (Restart & Run All) без ошибок. Порядок запуска описан в README. |
 | 20 | Подготовлены [вклад участников](TEAM.md) и [итоговый README](README.md). |
 
