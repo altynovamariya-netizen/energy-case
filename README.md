@@ -128,10 +128,10 @@
    git clone https://github.com/altynovamariya-netizen/energy-case.git
    cd energy-case
    ```
-2. Создайте виртуальное окружение и установите зависимости:
+2. Создайте виртуальное окружение и установите зависимости (проверено на Python 3.14; версии `pandas`, `numpy` и `scikit-learn` закреплены, чтобы метрики совпадали с сохранёнными выводами):
    ```
    python -m venv .venv
-   .venv\Scripts\activate        # Windows (macOS/Linux: source .venv/bin/activate)
+   .venv\Scripts\activate        # Windows cmd/PowerShell; Git Bash: source .venv/Scripts/activate; macOS/Linux: source .venv/bin/activate
    pip install -r requirements.txt
    ```
 3. Запустите ноутбуки из папки `notebooks/` по порядку (Run All):
