@@ -25,7 +25,8 @@
   * `04_Feature_Importance_and_Error_Analysis.ipynb` — permutation importance на итоговых моделях (ExtraTrees, Ridge), эксперимент по отбору признаков и анализ ошибок финальной модели.
   * `data_loading.py` — загрузка исходного датасета по URL UCI (при недоступности — локальная копия из `data/`).
   * `spike_flagger.py` — трансформер `SpikeFlagger` для флагов резких скачков влажности: порог считается только на обучающих данных (используется в `02_FE`; в итоговую модель флаги не вошли).
-  * `artifacts/extratrees_appliances_model.joblib` — сохранённая итоговая модель.
+  * `preprocessing.py` — предобработка сырых данных для итоговой модели (`build_features`: те же шаги, что в `02_Preprocessing_final`, и `log1p` лагов из `03`) и класс `EnergyForecaster` — модель вместе с предобработкой.
+  * `artifacts/extratrees_appliances_model.joblib` — сохранённая итоговая модель вместе с предобработкой (`EnergyForecaster`): принимает сырые строки в формате `energydata_complete.csv` и возвращает прогноз в Wh.
 * `data/` — исходный датасет `energydata_complete.csv` и подготовленные выборки `processed/train.parquet`, `processed/test.parquet`.
 * `requirements.txt` — зависимости проекта.
 * `.gitignore` — исключение служебных файлов (кэш Jupyter, настройки IDE).
@@ -149,3 +150,22 @@
    5. `04_Feature_Importance_and_Error_Analysis.ipynb` — permutation importance итоговых моделей, эксперимент по отбору признаков и анализ ошибок финальной модели (модели обучаются заново, нужен только шаг 2).
 
    Исходные данные загружаются по ссылке UCI; без интернета используется копия `data/energydata_complete.csv`.
+
+## 🔌 Как применить модель к новым данным
+
+Сохранённый файл содержит итоговую `ExtraTrees` вместе с предобработкой, поэтому на вход подаются сырые данные в том же формате, что `energydata_complete.csv`. Запуск из папки `notebooks/` (там лежит `preprocessing.py`, нужный для загрузки):
+
+```python
+import joblib
+import pandas as pd
+
+forecaster = joblib.load("artifacts/extratrees_appliances_model.joblib")
+
+raw = pd.read_csv("../data/energydata_complete.csv")   # или свои сырые строки того же формата
+pred_wh = forecaster.predict(raw)                       # pd.Series: прогноз Appliances в Wh, индекс — date
+print(pred_wh.tail())
+```
+
+- Перед первой строкой, для которой нужен прогноз, должно быть не меньше **144 строк истории** (сутки) с шагом 10 минут без пропусков: из них считаются лаги потребления (`lag_144` — сутки назад) и изменения показаний датчиков. Строки без полной истории в прогноз не попадают.
+- Значения `Appliances` и `lights` в самой прогнозируемой строке не используются (могут быть пустыми): модель берёт только их прошлые значения.
+- В `03_Modeling_final` (раздел «Сохранение итоговой модели») проверено, что предобработка модуля совпадает с выборками `02_Preprocessing_final`, а прогноз загруженного файла по сырым данным совпадает с прогнозом ноутбука.
